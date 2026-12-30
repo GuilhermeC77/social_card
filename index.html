@@ -2,87 +2,112 @@
 <html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap"
-      rel="stylesheet"
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Guilherme Cruz | Consultor TOTVS Fluig</title>
+    <meta
+      name="description"
+      content="Contato e perfil profissional de Guilherme Cruz, consultor especializado em TOTVS Fluig."
     />
 
-    <title>Social Card - Guilherme Cruz Cesar</title>
+    <!-- Prévia ao compartilhar (WhatsApp, LinkedIn) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:url" content="https://guilhermec77.github.io/social_card/" />
+    <meta property="og:title" content="Guilherme Cruz | Consultor TOTVS Fluig" />
+    <meta property="og:description" content="Especialidades, projetos e contato." />
+    <meta
+      property="og:image"
+      content="https://guilhermec77.github.io/social_card/assets/previa.jpg"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
 
+    <link rel="icon" type="image/png" href="assets/logo-gc.png" />
+    <link rel="preload" href="assets/fontes/figtree.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="styles.css" />
+    <script>
+      // Aplica o tema antes do primeiro desenho da página, para a tela não piscar
+      try {
+        const salvo = localStorage.getItem("tema");
+        const escuro = salvo ? salvo === "escuro" : matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.classList.toggle("escuro", escuro);
+      } catch {}
+    </script>
+    <script src="script.js" defer></script>
   </head>
   <body>
-    <div id="container">
-      <div id="profile">
+    <main>
+      <div class="capa">
         <img
-          id="fotoGui"
-          src="./assets/Guilherme Cruz.svg"
-          alt="foto de perfil do Guilherme"
+          src="assets/guilherme.jpg"
+          srcset="assets/guilherme-480.webp 480w, assets/guilherme-900.webp 900w"
+          sizes="(max-width: 440px) 100vw, 440px"
+          alt="Guilherme Cruz sorrindo, de óculos e camisa branca"
+          width="900"
+          height="900"
+          fetchpriority="high"
         />
-        <p>@guilhermec_cesar</p>
+        <button class="tema" type="button" aria-pressed="false">Tema escuro</button>
       </div>
 
-      <div id="switch" onclick="toggleMode()">
-        <button></button>
-        <span></span>
+      <h1>Guilherme Cruz</h1>
+      <p class="cargo">Consultor especializado em TOTVS Fluig</p>
+      <p class="resumo">Processos, integrações com Protheus e RM e portais corporativos.</p>
+
+      <ul class="links">
+        <li>
+          <a class="principal" href="https://wa.me/5517988269521?text=Ol%C3%A1%2C%20Guilherme.%20Vi%20seu%20perfil%20e%20gostaria%20de%20conversar." target="_blank" rel="noopener noreferrer">
+            <svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" /></svg>
+            Contato pelo WhatsApp
+          </a>
+        </li>
+        <li>
+          <a href="https://guilhermec77.github.io/myHome/">
+            <svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h16v11H4zM9 8V5h6v3M4 13h16" /></svg>
+            Especialidades e projetos
+          </a>
+        </li>
+        <li>
+          <a href="https://www.linkedin.com/in/guilhermec-cesar/" target="_blank" rel="noopener noreferrer">
+            <svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" /></svg>
+            Perfil no LinkedIn
+          </a>
+        </li>
+      </ul>
+
+      <ul class="acoes">
+        <li>
+          <a href="assets/guilherme-cruz.vcf" download>
+            <svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM3 21v-1a6 6 0 0 1 6-6h2M18 14v7M14.5 17.5h7" /></svg>
+            Salvar contato
+          </a>
+        </li>
+        <li>
+          <a href="mailto:guicruz.cesar@hotmail.com">
+            <svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zM3.5 6.5 12 13l8.5-6.5" /></svg>
+            Enviar e-mail
+          </a>
+        </li>
+        <li>
+          <button class="compartilhar" type="button" aria-haspopup="dialog">
+            <svg class="icone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M8 7l4-4 4 4M5 12v8h14v-8" /></svg>
+            Compartilhar
+          </button>
+        </li>
+      </ul>
+
+      <p class="rodape"><a href="https://github.com/GuilhermeC77" target="_blank" rel="noopener noreferrer">GitHub</a></p>
+    </main>
+
+    <dialog class="painel" aria-labelledby="painel-titulo">
+      <h2 id="painel-titulo">Compartilhar</h2>
+      <p>Aponte a câmera para o código ou copie o link.</p>
+      <img src="assets/qr-code.svg" alt="QR Code com o endereço desta página" width="240" height="240" />
+      <div class="painel__acoes">
+        <button class="copiar" type="button">Copiar link</button>
+        <button class="enviar" type="button" hidden>Enviar para um aplicativo</button>
+        <button class="fechar" type="button">Fechar</button>
       </div>
-
-      <div id="agrupa_lista">
-        <ul id="itens_lista">
-          <li>
-            <a href="https://guilhermec77.github.io/myHome/" target="_blank"
-              >Visit my webpage!</a
-            >
-          </li>
-          <li>
-            <a
-              href="https://api.whatsapp.com/send/?phone=5517988269521&text&type=phone_number&app_absent=0"
-              target="_blank"
-              >Let's talk in Whatsapp <ion-icon name="logo-whatsapp"></ion-icon
-            ></a>
-          </li>
-          <li>
-            <a
-              href="mailto:guilherme.cesar@redemontecarlo.com.br"
-              target="_blank"
-              >Send a e-mail!
-            </a>
-          </li>
-        </ul>
-      </div>
-
-      <div id="social_links">
-        <a href="https://github.com/GuilhermeC77" target="_blank"
-          ><ion-icon name="logo-github"></ion-icon
-        ></a>
-        <a href="https://www.instagram.com/guilhermec_cesar/" target="_blank"
-          ><ion-icon name="logo-instagram"></ion-icon
-        ></a>
-        <a
-          href="https://www.linkedin.com/in/guilherme-c-155695181/"
-          target="_blank"
-          ><ion-icon name="logo-linkedin"></ion-icon
-        ></a>
-      </div>
-
-      <footer>
-        <p>Trying to do better!</p>
-      </footer>
-    </div>
-
-    <script
-      type="module"
-      src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"
-    ></script>
-    <script
-      nomodule
-      src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"
-    ></script>
-    <script src="script.js"></script>
+      <p class="painel__aviso" role="status"></p>
+    </dialog>
   </body>
 </html>

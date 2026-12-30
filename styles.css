@@ -1,227 +1,337 @@
-/* body {
-    background-image: url(assets/bg-mobile-dark\ \(1080x1920\).jpg); 
-    background-repeat: no repeat; elimina repetição da imagem
-    background-position: top center; alinha a imagem ao centro dos eixos x e y
-    background-size: cover; cobrir todo o espaço visível
-} */
-
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  /* medida através da borda */
+@font-face {
+  font-family: Figtree;
+  src: url("assets/fontes/figtree.woff2") format("woff2");
+  font-weight: 400 800;
+  font-display: swap;
 }
 
+/* Variáveis (as cores são as mesmas do site) */
 :root {
-  --text-color: white;
-  --bg-rad-grad: 15, 15, 15;
-  --bg-url-switch: url(assets/moon-stars.svg);
-  --stroke-color: 255, 255, 255;
-  --surface-color: 255, 255, 255;
-  --surface-color-hover: 255, 255, 255;
-  --highlight-color: 255, 255, 255;
-  --bg-img: url(assets/pxfuel\ \(3\).jpg);
+  color-scheme: light;
+
+  --branco: #ffffff;
+  --preto: #0a0c10;
+  --azul: #0b57f0;
+  --azul-escuro: #0842b8;
+  --laranja: #ff7a1a;
+  --laranja-claro: #ff9548;
+
+  --fundo: var(--branco);
+  --fundo-pagina: #edf3ff;
+  --titulo: var(--preto);
+  --texto: #454c59;
+  --link: var(--azul);
+  --borda: #7d8796;
+  --realce: #edf3ff;
+  --realce-forte: #d9e6ff;
+
+  --raio-controle: 10px;
+  --transicao: 0.25s ease;
 }
 
-.light {
-  --text-color: black;
-  --bg-rad-grad: 150, 150, 150;
-  --bg-url-switch: url(assets/sun.svg);
-  --stroke-color: 0, 0, 0;
-  --surface-color: 0, 0, 0;
-  --surface-color-hover: 0, 0, 0;
-  --highlight-color: 0, 0, 0;
-  --bg-img: url(assets/pxfuel\ \(4\).jpg);
+:root.escuro {
+  color-scheme: dark;
+
+  --fundo: var(--preto);
+  --fundo-pagina: #171b23;
+  --titulo: var(--branco);
+  --texto: #b9c0cc;
+  --link: #8db4ff;
+  --borda: #7d8796;
+  --realce: #1c222d;
+  --realce-forte: #2a3342;
+}
+
+/* Base */
+* {
+  box-sizing: border-box;
+  margin: 0;
 }
 
 body {
+  background: var(--fundo);
+  color: var(--texto);
+  font: 1.0625rem/1.5 Figtree, "Segoe UI", sans-serif;
+  transition: background var(--transicao);
+}
+
+main {
+  max-width: 440px;
+  margin: auto;
+  padding-bottom: 32px;
+  text-align: center;
+}
+
+:focus-visible {
+  outline: 3px solid var(--titulo);
+  outline-offset: 3px;
+}
+
+/* Foto e tema */
+.capa {
+  position: relative;
+  height: 300px;
+}
+
+.capa img {
+  display: block;
   width: 100%;
   height: 100%;
-  background: radial-gradient(
-      rgba(var(--bg-rad-grad), 0.5),
-      rgba(var(--bg-rad-grad), 0.6)
-    ),
-    var(--bg-img) no-repeat top center/auto;
-  /* propriedade do fundo: url da imagem de fundo       repetição da imagem  posição da img/cobertura img  */
+  object-fit: cover;
+  object-position: 50% 38%;
 }
 
-body * {
-  font-family: "Inter", sans-serif;
-  color: var(--text-color);
-}
-
-#container {
-  width: 360px;
-  margin: 56px auto 0;
-}
-
-#fotoGui {
-  border-radius: 50%;
-  width: 112px;
-  margin: auto;
-  display: block;
-  /* elementos inline eu não aplico margin:auto -> obrigatoriamente precisa ser block */
-}
-
-#profile {
-  text-align: center;
-  padding: 24px;
-}
-
-#profile p {
-  font-weight: 500;
-  line-height: 24px;
-  margin-top: 8px;
-}
-
-#switch {
-  width: 64px;
-
-  position: relative;
-  /* o absolute é relativo a este elemento */
-
-  margin: 4px auto;
-}
-
-#switch button {
-  width: 32px;
-  height: 32px;
-  background: white var(--bg-url-switch) no-repeat center;
-  border: 0;
-  border-radius: 50%;
-  left: 0;
+.tema {
   position: absolute;
-  /* libera o z-index */
-  z-index: 1;
-  top: 50%;
-  transform: translateY(-50%);
-  /* move o elemento para cima ou baixo (Y) */
-
-  animation: slide-back 0.2s;
+  top: 12px;
+  right: 12px;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: var(--raio-controle);
+  background: var(--preto);
+  color: var(--branco);
+  font: inherit;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background var(--transicao);
 }
 
-#switch button:hover {
-  outline: 8px solid rgba(var(--highlight-color), 0.2);
-  transition: 0.1s;
+.tema:hover {
+  background: var(--azul);
 }
 
-.light #switch button {
-  animation: slide-in 0.2s forwards;
-  /* animação criada na @keyframes e o forwards mantem as properties depois do slide-in*/
+/* Apresentação */
+h1 {
+  margin-top: 24px;
+  color: var(--titulo);
+  font-size: 2.25rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
 }
 
-#switch span {
-  display: block;
-
-  width: 64px;
-  height: 24px;
-
-  background-color: rgba(var(--surface-color));
-
-  border: 1px solid rgba(var(--stroke-color));
-
-  --webkit-backdrop-filter: blur(4px);
-
-  border-radius: 9999px;
+.cargo {
+  margin-top: 6px;
+  padding-inline: 20px;
+  color: var(--link);
+  font-weight: 700;
 }
 
-/* links */
+.resumo {
+  max-width: 21em;
+  margin: 8px auto 0;
+  padding-inline: 20px;
+  text-wrap: balance;
+}
 
-ul {
+.icone {
+  flex: none;
+  width: 22px;
+  height: 22px;
+}
+
+/* Links principais */
+.links,
+.acoes {
+  display: grid;
+  gap: 12px;
+  margin-top: 24px;
+  padding: 0 20px;
   list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-
-  padding: 24px 0;
 }
 
-ul li a {
-  display: flex;
-  /*trabalha com os elementos da caixa fiquem um ao lado do outro, se encaixando ao espaço definido*/
-  align-items: center; /* centraliza no centro vertical */
-  justify-content: center; /*  centraliza no centro horizontal */
-
-  padding: 20px 24px;
-
-  background: rgba(var(--surface-color), 0.1);
-  /* stroke-color-dark-mode */
-
-  border: 1px solid rgba(var(--stroke-color), 0.5); /* 4° prop é o alpha (transparencia) */
-  border-radius: 8px;
-
-  backdrop-filter: blur(4px); /* insere blur no elemento */
-  -webkit-backdrop-filter: blur(
-    4px
-  ); /* -webkit- é pra uisar em outros navegadores */
-
-  text-decoration: none;
-  font-weight: 500;
-
-  transition: background 0.2s; /* sempre no elemento sem hover */
-}
-
-ul li a:hover {
-  background: rgba(var(--surface-color-hover), 0.05);
-  /* stroke-color-dark-mode */
-
-  border: 1.5px solid var(--text-color); /* 4° prop é o alpha (transparencia) */
-}
-
-/* social links */
-
-#social_links {
-  display: flex;
-  gap: 16px;
-
-  padding: 24px 0;
-
-  font-size: 30px;
-
-  justify-content: center;
-}
-
-#social_links a {
+.links a {
   display: flex;
   align-items: center;
-  justify-content: center;
-  padding: 16px;
-
-  transition: background 0.3s;
-  border-radius: 50%;
+  gap: 16px;
+  min-height: 58px;
+  padding: 10px 20px;
+  border: 2px solid var(--borda);
+  border-radius: var(--raio-controle);
+  color: var(--titulo);
+  font-weight: 700;
+  text-align: left;
+  text-decoration: none;
+  transition:
+    background var(--transicao),
+    border-color var(--transicao),
+    transform var(--transicao);
 }
 
-#social_links a:hover {
-  background: rgba(var(--highlight-color), 0.2);
-  padding: 16px;
+.links a:hover {
+  border-color: var(--link);
+  background: var(--realce);
+  transform: translateY(-2px);
 }
 
-footer {
-  padding: 24px 0;
-
-  display: flex;
-  justify-content: center;
-
-  font-size: 14px;
+.links .icone {
+  color: var(--link);
 }
 
-@keyframes slide-in {
+.links .principal {
+  border-color: var(--laranja);
+  background: var(--laranja);
+  color: var(--preto);
+}
+
+.links .principal .icone {
+  color: inherit;
+}
+
+.links .principal:hover {
+  border-color: var(--laranja-claro);
+  background: var(--laranja-claro);
+}
+
+/* Ações rápidas */
+.acoes {
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.acoes a,
+.acoes button {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 8px;
+  width: 100%;
+  height: 100%;
+  min-height: 80px;
+  padding: 10px 4px;
+  border: 0;
+  border-radius: var(--raio-controle);
+  background: var(--realce);
+  color: var(--titulo);
+  font: inherit;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background var(--transicao);
+}
+
+.acoes a:hover,
+.acoes button:hover {
+  background: var(--realce-forte);
+}
+
+.acoes .icone {
+  color: var(--link);
+}
+
+.rodape {
+  margin-top: 14px;
+}
+
+.rodape a {
+  display: inline-block;
+  padding: 10px;
+  color: var(--link);
+  font-weight: 600;
+  text-underline-offset: 4px;
+}
+
+/* Painel de compartilhamento */
+.painel {
+  width: min(360px, calc(100vw - 32px));
+  margin: auto;
+  padding: 28px 24px 20px;
+  border: 0;
+  border-radius: 16px;
+  background: var(--fundo);
+  color: var(--texto);
+  text-align: center;
+}
+
+.painel::backdrop {
+  background: rgb(10 12 16 / 70%);
+}
+
+.painel[open] {
+  animation: surgir 0.25s ease;
+}
+
+@keyframes surgir {
   from {
-    left: 0;
-  }
-  to {
-    left: 50%;
+    opacity: 0;
+    transform: translateY(16px);
   }
 }
-/* at rule nome
-  conteudo
-*/
 
-@keyframes slide-back {
-  from {
-    left: 50%;
+.painel h2 {
+  margin-bottom: 6px;
+  color: var(--titulo);
+  font-size: 1.5rem;
+}
+
+.painel img {
+  display: block;
+  margin: 18px auto;
+  border-radius: var(--raio-controle);
+}
+
+.painel__acoes {
+  display: grid;
+  gap: 10px;
+}
+
+.painel button {
+  min-height: 48px;
+  border: 2px solid var(--borda);
+  border-radius: var(--raio-controle);
+  background: transparent;
+  color: var(--titulo);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background var(--transicao);
+}
+
+.painel button:hover {
+  background: var(--realce);
+}
+
+.painel .copiar {
+  border-color: var(--azul);
+  background: var(--azul);
+  color: var(--branco);
+}
+
+.painel .copiar:hover {
+  background: var(--azul-escuro);
+}
+
+.painel__aviso {
+  min-height: 1.5em;
+  margin-top: 10px;
+}
+
+/* Telas maiores */
+@media (min-width: 600px) {
+  body {
+    display: grid;
+    place-items: center;
+    min-height: 100vh;
+    padding: 24px;
+    background: var(--fundo-pagina);
   }
-  to {
-    left: 0%;
+
+  main {
+    width: 440px;
+    overflow: hidden;
+    border-radius: 16px;
+    background: var(--fundo);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
   }
 }
